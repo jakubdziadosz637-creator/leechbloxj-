@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zatrzymaj się na chwilę</title>
+<style>
+    body {
+        background: #f0f4f9;
+        color: #222;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 40px;
+    }
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: auto;
+    }
+    h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .exercise {
+        font-size: 18px;
+        margin-top: 20px;
+    }
+    button {
+        margin-top: 25px;
+        padding: 12px 20px;
+        border: none;
+        background: #4a90e2;
+        color: white;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #357ab8;
+    }
+    .breathing-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: #4a90e2;
+        margin: 30px auto;
+        animation: breathe 10s infinite;
+        display: none;
+    }
+    @keyframes breathe {
+        0%   { transform: scale(1); opacity: 0.7; }
+        40%  { transform: scale(1.5); opacity: 1; }
+        60%  { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(1); opacity: 0.7; }
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1 id="quote"></h1>
+    <div class="exercise" id="exercise"></div>
+    <div class="breathing-circle" id="breathing"></div>
+    <audio id="sound" autoplay></audio>
+    <button onclick="newSet()">Inny zestaw</button>
+</div>
+
+<script>
+const quotes = [
+    "To tylko chwila słabości – oddychaj i wybierz siebie.",
+    "Twoja energia jest cenna. Zatrzymaj ją dla ważnych spraw.",
+    "Dyscyplina to forma dbania o siebie jutro.",
+    "Skup się na tym, co Cię wzmacnia, nie osłabia.",
+    "Małe kroki budują wielką zmianę."
+];
+
+const exercises = [
+    { text: "Ćwiczenie oddechowe: Wdech 4 sekundy, wydech 6 sekund. Skup się na rytmie.", breathing: true },
+    { text: "Rozciągnij ramiona nad głową i weź 3 głębokie wdechy.", breathing: false },
+    { text: "Zamknij oczy na 10 sekund. Skup się na dźwiękach wokół siebie.", breathing: false },
+    { text: "Połóż dłoń na sercu. Poczuj, że jesteś tu i teraz.", breathing: false }
+];
+
+const sounds = [
+    "https://actions.google.com/sounds/v1/alarms/bell_ring.ogg",
+    "https://actions.google.com/sounds/v1/water/stream.ogg",
+    "https://actions.google.com/sounds/v1/meditation_bowl/meditation_bowl_strike.ogg"
+];
+
+function newSet() {
+    const quote = quotes[Math.floor(Math.random() * quotes.length)];
+    const exercise = exercises[Math.floor(Math.random() * exercises.length)];
+    const sound = sounds[Math.floor(Math.random() * sounds.length)];
+
+    document.getElementById("quote").innerText = quote;
+    document.getElementById("exercise").innerText = exercise.text;
+
+    const breathingCircle = document.getElementById("breathing");
+    breathingCircle.style.display = exercise.breathing ? "block" : "none";
+
+    const audio = document.getElementById("sound");
+    audio.src = sound;
+    audio.play();
+}
+
+// start on load
+newSet();
+</script>
+</body>
+</html>
